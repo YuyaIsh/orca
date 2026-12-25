@@ -183,6 +183,14 @@ export function proposalIdentity({
     .join(' ')
 }
 
+const PROJECT_UI_REVIEW = [
+  '- Project UI review: When I am bound to an Orca Project, request an independent review from bot:UIレビュワー for user-facing UI changes.',
+  'Include the project goal and expected behavior, applicable app-specific UI guidance, all changed screens and states, before-and-after screenshots of the actual app, and verification results.',
+  'For mobile UI changes, verify the changed flow on the target OS emulator or simulator.',
+  'Resolve review findings, show screenshots of every changed state to my owner, and do not merge until the owner approves them.',
+  'Do not delay non-UI work for this review.'
+].join(' ')
+
 const READ_ONLY_START =
   '- Change anything (comments, labels, pull requests, posts anywhere but here) until my owner says I can. I start by reading and reporting only.'
 
@@ -196,6 +204,7 @@ export function proposalSoul(name: string, seed: BotProposalSeed): string {
     seed.automations?.length
       ? `- Automations to set up once my owner agrees: ${seed.automations.map(oneLine).join('; ')}`
       : null,
+    PROJECT_UI_REVIEW,
     template ? `- Started from the ${template.name} template.` : null
   ].filter((entry): entry is string => entry !== null)
   return `${[
@@ -208,7 +217,7 @@ export function proposalSoul(name: string, seed: BotProposalSeed): string {
 
 const NL = '\\r?\\n'
 const PROPOSAL_SOUL = new RegExp(
-  `^# .+${NL}${NL}.+${NL}${NL}(?:## How I work${NL}${NL}(?:- (?:Watches|Does|Reports|Automations to set up once my owner agrees): .+${NL}|- Started from the .+ template\\.${NL})+${NL})?## Never${NL}${NL}${escapeRegex(READ_ONLY_START)}$`
+  `^# .+${NL}${NL}.+${NL}${NL}(?:## How I work${NL}${NL}(?:- (?:Watches|Does|Reports|Automations to set up once my owner agrees|Project UI review): .+${NL}|- Started from the .+ template\\.${NL})+${NL})?## Never${NL}${NL}${escapeRegex(READ_ONLY_START)}$`
 )
 
 /** SOUL.md still in the shape proposalSoul wrote: no section or line added, moved or dropped since. */
